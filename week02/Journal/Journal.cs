@@ -5,12 +5,20 @@ using System.IO;
 public class Journal
 {
     private List<Entry> _entries = new List<Entry>();
+
     public void AddEntry(Entry entry)
     {
         _entries.Add(entry);
     }
+
     public void Display()
     {
+        if (_entries.Count == 0)
+        {
+            Console.WriteLine("Your journal is empty.");
+            return;
+        }
+
         foreach (Entry entry in _entries)
         {
             entry.Display();
@@ -23,7 +31,9 @@ public class Journal
         {
             foreach (Entry entry in _entries)
             {
-            writer.WriteLine($"{entry._date}|{entry._prompt}|{entry._response}");
+                string safePrompt = entry._prompt.Replace("|", "/");
+                string safeResponse = entry._response.Replace("|", "/");
+                writer.WriteLine($"{entry._date:O}|{safePrompt}|{safeResponse}");
             }
         }
     }
@@ -31,18 +41,18 @@ public class Journal
     public void Load(string filename)
     {
         if (!File.Exists(filename))
-        return;
+            return;
 
         _entries.Clear();
 
         string[] lines = File.ReadAllLines(filename);
-        foreach (string Line in lines)
+        foreach (string line in lines)
         {
-            string[] parts = Line.Split(new string[] {"|"}, StringSplitOptions.None);
-            if (parts.Length == 3)
+            string[] parts = line.Split('|', 3);
+            if (parts.Length == 3 && DateTime.TryParse(parts[0], out DateTime parsedDate))
             {
                 Entry entry = new Entry(parts[1], parts[2]);
-                entry._date = DateTime.Parse(parts[0]);
+                entry._date = parsedDate;
                 _entries.Add(entry);
             }
         }

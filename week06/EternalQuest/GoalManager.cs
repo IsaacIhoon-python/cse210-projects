@@ -25,7 +25,7 @@ public class GoalManager
             Console.WriteLine("4. Quit");
             Console.Write("Select a choice: ");
 
-            string choice = Console.ReadLine();
+            string choice = Console.ReadLine()?.Trim() ?? "";
 
             switch (choice)
             {
@@ -41,15 +41,37 @@ public class GoalManager
                 case "4":
                     running = false;
                     break;
+                default:
+                    Console.WriteLine("Invalid choice. Please enter 1–4.");
+                    break;
             }
         }
     }
 
     public void ListGoalDetails()
     {
+        if (_goals.Count == 0)
+        {
+            Console.WriteLine("No goals created yet.");
+            return;
+        }
+
         for (int i = 0; i < _goals.Count; i++)
         {
             Console.WriteLine($"{i + 1}. {_goals[i].GetDetailsString()}");
+        }
+    }
+
+    private int ReadPositiveInt(string prompt)
+    {
+        while (true)
+        {
+            Console.Write(prompt);
+            if (int.TryParse(Console.ReadLine(), out int value) && value > 0)
+            {
+                return value;
+            }
+            Console.WriteLine("Please enter a valid positive whole number.");
         }
     }
 
@@ -61,16 +83,20 @@ public class GoalManager
         Console.WriteLine("3. Checklist Goal");
         Console.Write("Choice: ");
 
-        string type = Console.ReadLine();
+        string type = Console.ReadLine()?.Trim() ?? "";
+        if (type != "1" && type != "2" && type != "3")
+        {
+            Console.WriteLine("Invalid goal type.");
+            return;
+        }
 
         Console.Write("Name: ");
-        string name = Console.ReadLine();
+        string name = Console.ReadLine()?.Trim() ?? "Untitled Goal";
 
         Console.Write("Description: ");
-        string description = Console.ReadLine();
+        string description = Console.ReadLine()?.Trim() ?? "";
 
-        Console.Write("Points: ");
-        int points = int.Parse(Console.ReadLine());
+        int points = ReadPositiveInt("Points: ");
 
         switch (type)
         {
@@ -83,12 +109,8 @@ public class GoalManager
                 break;
 
             case "3":
-                Console.Write("Target count: ");
-                int target = int.Parse(Console.ReadLine());
-
-                Console.Write("Bonus: ");
-                int bonus = int.Parse(Console.ReadLine());
-
+                int target = ReadPositiveInt("Target count: ");
+                int bonus = ReadPositiveInt("Bonus: ");
                 _goals.Add(new ChecklistGoal(name, description, points, target, bonus));
                 break;
         }
@@ -96,17 +118,31 @@ public class GoalManager
 
     public void RecordEvent()
     {
+        if (_goals.Count == 0)
+        {
+            Console.WriteLine("No goals available to record.");
+            return;
+        }
+
         ListGoalDetails();
 
         Console.Write("Which goal did you accomplish? ");
-        int index = int.Parse(Console.ReadLine()) - 1;
+        if (!int.TryParse(Console.ReadLine(), out int choice))
+        {
+            Console.WriteLine("Please enter a valid goal number.");
+            return;
+        }
 
+        int index = choice - 1;
         if (index >= 0 && index < _goals.Count)
         {
             int earned = _goals[index].RecordEvent();
             _score += earned;
-
             Console.WriteLine($"You earned {earned} points!");
+        }
+        else
+        {
+            Console.WriteLine("Invalid goal number.");
         }
     }
 }

@@ -16,7 +16,7 @@ public class ChecklistGoal : Goal
     {
         _amountCompleted++;
 
-        if (_amountCompleted >= _target)
+        if (_amountCompleted == _target)
         {
             return _points + _bonus;
         }
