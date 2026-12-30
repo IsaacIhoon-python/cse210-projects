@@ -7,12 +7,12 @@ class Program
         DisplayWelcome();
 
         string userName = PromptUserName();
-        int FavoriteNumber = PromptUserNumber();
-
-        int squaredNumber = SquareNumber(FavoriteNumber);
+        int favoriteNumber = PromptUserNumber();
+        int squaredNumber = SquareNumber(favoriteNumber);
 
         DisplayResult(userName, squaredNumber);
     }
+
     static void DisplayWelcome()
     {
         Console.WriteLine("Welcome to the Program!");
@@ -21,21 +21,25 @@ class Program
     static string PromptUserName()
     {
         Console.Write("Please enter your name: ");
-        string name = Console.ReadLine();
-        return name;
+        return (Console.ReadLine() ?? "Friend").Trim();
     }
 
     static int PromptUserNumber()
     {
-        Console.Write("Please enter your favorite number: ");
-        int number = int.Parse(Console.ReadLine());
-        return number;
+        while (true)
+        {
+            Console.Write("Please enter your favorite number: ");
+            if (int.TryParse(Console.ReadLine(), out int number))
+            {
+                return number;
+            }
+            Console.WriteLine("Invalid input. Please enter a whole number.");
+        }
     }
 
     static int SquareNumber(int number)
     {
-        int squared = number * number;
-        return squared;
+        return number * number;
     }
 
     static void DisplayResult(string name, int squaredNumber)

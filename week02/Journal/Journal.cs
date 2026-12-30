@@ -38,10 +38,10 @@ public class Journal
         }
     }
 
-    public void Load(string filename)
+    public bool Load(string filename)
     {
-        if (!File.Exists(filename))
-            return;
+        if (string.IsNullOrWhiteSpace(filename) || !File.Exists(filename))
+            return false;
 
         _entries.Clear();
 
@@ -56,5 +56,7 @@ public class Journal
                 _entries.Add(entry);
             }
         }
+
+        return true;
     }
 }

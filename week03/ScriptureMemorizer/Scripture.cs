@@ -37,17 +37,20 @@ public class Scripture
         return $"{referenceText}\n{wordsText}";
     }
 
+    private static readonly Random _random = new Random();
+
     // =========================
     // Hide Random Words
     // =========================
     public void HideRandomWords(int numberToHide)
     {
-        Random random = new Random();
+        List<Word> visibleWords = _words.Where(w => !w.IsHidden()).ToList();
 
-        for (int i = 0; i < numberToHide; i++)
+        for (int i = 0; i < numberToHide && visibleWords.Count > 0; i++)
         {
-            int index = random.Next(_words.Count);
-            _words[index].Hide();
+            int index = _random.Next(visibleWords.Count);
+            visibleWords[index].Hide();
+            visibleWords.RemoveAt(index);
         }
     }
 

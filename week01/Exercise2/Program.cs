@@ -4,37 +4,29 @@ class Program
 {
     static void Main(string[] args)
     {
-        // Ask for grade and determine letter grade
-        Console.Write("Enter your grade percentage: ");
-        int grade = int.Parse(Console.ReadLine());
+        int grade = ReadScore();
 
         string letter;
-
         if (grade >= 90)
         {
             letter = "A";
         }
-
         else if (grade >= 80)
         {
             letter = "B";
         }
-
         else if (grade >= 70)
         {
             letter = "C";
         }
-
         else if (grade >= 60)
         {
             letter = "D";
         }
-
         else
         {
             letter = "F";
         }
-        // Determine pass or fail
 
         if (grade >= 70)
         {
@@ -42,35 +34,44 @@ class Program
         }
         else
         {
-           Console.WriteLine("Don't give up! Keep trying and you'll do better next time.");         
+            Console.WriteLine("Don't give up! Keep trying and you'll do better next time.");
         }
-        
-        // Stretch :Determine + or - sign
-        
+
         string sign = "";
         int lastDigit = grade % 10;
 
-        if (lastDigit >= 7)
+        if (letter == "A")
         {
-            sign = "+";
+            if (grade < 93)
+            {
+                sign = "-";
+            }
         }
-        else if (lastDigit < 3)
+        else if (letter != "F")
         {
-            sign = "-";
-        }
-
-        // Handle special cases
-        
-        if (letter == "A" && sign == "+")
-        {
-            sign = "";
-        }
-
-        if (letter == "F")
-        {
-            sign = "";
+            if (lastDigit >= 7)
+            {
+                sign = "+";
+            }
+            else if (lastDigit < 3)
+            {
+                sign = "-";
+            }
         }
 
         Console.WriteLine($"Your letter grade is: {letter}{sign}");
+    }
+
+    static int ReadScore()
+    {
+        while (true)
+        {
+            Console.Write("Enter your grade percentage (0 - 100): ");
+            if (int.TryParse(Console.ReadLine(), out int score) && score >= 0 && score <= 100)
+            {
+                return score;
+            }
+            Console.WriteLine("Invalid input. Please enter a whole number between 0 and 100.");
+        }
     }
 }

@@ -46,17 +46,30 @@ class Program
                     break;
     
                 case "3":
-                    Console.WriteLine("What is the filename?");
-                    string loadFile = Console.ReadLine();
-                    journal.Load(loadFile);
-                    Console.WriteLine("Journal loaded successfully.");
+                    Console.Write("What is the filename? ");
+                    string loadFile = (Console.ReadLine() ?? "").Trim();
+                    if (journal.Load(loadFile))
+                    {
+                        Console.WriteLine("Journal loaded successfully.");
+                    }
+                    else
+                    {
+                        Console.WriteLine("File not found. Please check the filename and try again.");
+                    }
                     break;
 
                 case "4":
-                    Console.Write("What is the filename?");
-                    string saveFile = Console.ReadLine();
-                    journal.Save(saveFile);
-                    Console.WriteLine("Journal saved successfully.");
+                    Console.Write("What is the filename? ");
+                    string saveFile = (Console.ReadLine() ?? "").Trim();
+                    if (string.IsNullOrWhiteSpace(saveFile))
+                    {
+                        Console.WriteLine("Filename cannot be empty.");
+                    }
+                    else
+                    {
+                        journal.Save(saveFile);
+                        Console.WriteLine("Journal saved successfully.");
+                    }
                     break;
 
                 case "5":

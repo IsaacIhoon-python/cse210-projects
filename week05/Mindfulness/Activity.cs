@@ -1,4 +1,5 @@
 using System;
+using System.IO;
 using System.Threading;
 
 public class Activity
@@ -13,15 +14,36 @@ public class Activity
         _description = description;
     }
 
+    private static void SafeClear()
+    {
+        try
+        {
+            Console.Clear();
+        }
+        catch (IOException)
+        {
+            // Ignore when stdout is redirected
+        }
+    }
+
     public void StartActivity()
     {
-        Console.Clear();
+        SafeClear();
         Console.WriteLine($"Welcome to the {_name} Activity.\n");
         Console.WriteLine(_description);
-        Console.Write("\nHow long, in seconds, would you like for your session? ");
-        _duration = int.Parse(Console.ReadLine());
 
-        Console.Clear();
+        while (true)
+        {
+            Console.Write("\nHow long, in seconds, would you like for your session? ");
+            if (int.TryParse(Console.ReadLine(), out int seconds) && seconds > 0)
+            {
+                _duration = seconds;
+                break;
+            }
+            Console.WriteLine("Please enter a positive whole number of seconds.");
+        }
+
+        SafeClear();
         Console.WriteLine("Get ready...");
         ShowSpinner(3);
     }
